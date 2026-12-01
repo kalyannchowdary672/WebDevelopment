@@ -16,7 +16,10 @@ function startGame(){
 
 function renderGame() {
     sumEl.textContent = "sum:" + sum
-    cardsEl.textContent = "cards: " + cards[0]+ "  " + cards[1]
+    cardsEl.textContent = "cards: "
+    for( let i = 0; i < cards.length; i++){
+      cardsEl.textContent += cards[i] + " "
+    }
   if (sum < 21) {
     message = "Do you want to draw a new card ? "
   } else if (sum === 21) {
@@ -27,11 +30,14 @@ function renderGame() {
     isAlive = false
   }
   msgEl.textContent = message
+
 }
 
 function newCard(){
     let card = 7
     sum += card
+    cards.push(card)
+    console.log(cards)
     renderGame()
 }
 
